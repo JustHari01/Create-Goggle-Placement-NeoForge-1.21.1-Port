@@ -1,0 +1,31 @@
+import java.security.MessageDigest
+import java.util.HexFormat
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+group='dev.hariporter'
+version='1.0.1-alpha.1'
+java.toolchain.languageVersion=JavaLanguageVersion.of(21)
+neoForge { version='21.1.268' }
+
+def libraries = ['create-1.21.1-6.0.10.jar', 'curios-neoforge-9.6.1+1.21.1.jar'].collect { name ->
+    def artifact = file(".deps/" + name)
+    if (!artifact.isFile()) throw new GradleException('Run python fetch-dependencies.py first')
+    artifact
+}
+dependencies { compileOnly files(libraries) }
+tasks.withType(JavaCompile).configureEach {options.encoding='UTF-8'; options.release=21}
+tasks.withType(AbstractArchiveTask).configureEach{reproducibleFileOrder=true;preserveFileTimestamps=false}
+tasks.named('jar') {
+    archiveFileName='create-goggle-placement-neoforge-1.21.1-1.0.1-alpha.1.jar'
+    from('LICENSE');from('NOTICE.txt')
+}
+tasks.register('checkPlacementDecisions',JavaExec) {
+    group='verification'
+    dependsOn tasks.named('testClasses')
+    classpath=sourceSets.test.runtimeClasspath
+    mainClass='dev.hariporter.goggleplacement.PlacementPolicyCheck'
+}
+tasks.named('check') { dependsOn tasks.named('checkPlacementDecisions') }
+

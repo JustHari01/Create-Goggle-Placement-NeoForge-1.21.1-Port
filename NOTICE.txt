@@ -1,0 +1,8 @@
+Create: Goggle Placement (Unofficial NeoForge Port), an independent AI-assisted adaptation.
+Original by LieOnLion; original published as MIT.
+Original CurseForge project: https://www.curseforge.com/minecraft/mc-mods/create-goggle-placement-lieonlion
+Original source revision: https://github.com/LieOnLion/Create-Goggle-Placement/tree/ee7597a4bb09153ae39f6d7f0ac347b425488b3b
+Author-linked MIT LICENSE snapshot: https://github.com/LieOnLion/Create-Goggle-Placement/blob/7abbf70d377d292b6d07f03d8a6175ec4009b852/LICENSE
+This build replaces the 1.20.1 Forge config dependency with native NeoForge
+client configuration, while keeping the upstream rendering controls.
+No Create, Curios, MidnightLib, MixinExtras, art or translations are bundled.

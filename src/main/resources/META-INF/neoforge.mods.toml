@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="goggleplacementneo"
+version="1.0.1-alpha.1"
+displayName="Create: Goggle Placement (Unofficial NeoForge Port)"
+authors="LieOnLion (upstream), Hari_Porter (NeoForge adaptation)"
+description="Unofficial, AI-assisted NeoForge port. Adjust Create Engineer's Goggles in the Curios head slot. Preview only; does not change equipment or goggle effects."
+
+[[mixins]]
+config="goggleplacementneo.mixins.json"
+
+[[dependencies.goggleplacementneo]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.goggleplacementneo]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.goggleplacementneo]]
+modId="create"
+type="required"
+versionRange="[6.0.10]"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.goggleplacementneo]]
+modId="curios"
+type="required"
+versionRange="[9.6.1+1.21.1]"
+ordering="AFTER"
+side="CLIENT"
